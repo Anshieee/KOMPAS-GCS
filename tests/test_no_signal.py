@@ -122,7 +122,13 @@ class DisplayLoopStalenessTests(unittest.TestCase):
             if sleeps["count"] >= 2:
                 win.display_active = False
 
-        with patch("gui.video_window.time.time", side_effect=[100.5, 101.5]), \
+        # The display loop (and logging inside it) may call time.time() more
+        # than once per iteration, so derive the clock from the sleep count
+        # instead of exhausting a fixed side_effect list.
+        def fake_time():
+            return 100.5 if sleeps["count"] == 0 else 101.5
+
+        with patch("gui.video_window.time.time", side_effect=fake_time), \
                 patch("gui.video_window.time.sleep", side_effect=stop_after_two_sleeps):
             win._display_loop()
 
