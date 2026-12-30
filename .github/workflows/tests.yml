@@ -7,8 +7,7 @@ on:
 
 jobs:
   test:
-    # Python 3.9 is not available on ubuntu-latest (26.04) runners yet.
-    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-22.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
